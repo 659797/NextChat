@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextChat | Messages</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <h1>NextChat</h1>
+        </div>
+
+        <div class="profile-card">
+            <div class="avatar" id="profileAvatar">U</div>
+            <div class="profile-details">
+                <h3 id="profileName">User</h3>
+                <span>Available</span>
+            </div>
+            <button class="icon-button" id="editProfileButton">✎</button>
+        </div>
+
+        <div class="sidebar-heading">
+            <h2>Messages</h2>
+            <span id="contactCount">0 contacts</span>
+        </div>
+
+        <div class="search-container">
+            <span>⌕</span>
+            <input type="text" id="searchChats" placeholder="Search contacts...">
+        </div>
+
+        <div class="contact-list" id="chatList"></div>
+
+        <div class="sidebar-footer">
+            <button class="settings-open-button" id="openSettingsButton">⚙ Settings</button>
+            <button class="logout-button" id="logoutButton">↪ Log out</button>
+        </div>
+    </aside>
+
+    <main class="chat-area">
+        <section class="chat-placeholder" id="chatPlaceholder">
+            <div class="placeholder-icon">N</div>
+            <h2>Welcome to NextChat</h2>
+            <p>Select a contact and start a conversation.</p>
+        </section>
+
+        <section class="conversation" id="conversation" hidden>
+            <header class="chat-header">
+                <div class="chat-user">
+                    <div class="avatar" id="contactAvatar">U</div>
+                    <div>
+                        <h2 id="contactName">Contact</h2>
+                        <p id="contactEmail">NextChat contact</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="icon-button" id="toggleMessageSearch">⌕</button>
+                    <button class="icon-button" id="clearChatButton">🗑</button>
+                </div>
+            </header>
+
+            <div class="message-search-bar" id="messageSearchBar" hidden>
+                <input type="search" id="messageSearchInput" placeholder="Search messages...">
+                <span id="searchResultCount"></span>
+                <button type="button" id="closeMessageSearch">×</button>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="message-entry-area">
+                <div class="reply-preview" id="replyPreview" hidden>
+                    <div class="reply-preview-content">
+                        <strong>Replying to <span id="replyToName">User</span></strong>
+                        <p id="replyToText"></p>
+                    </div>
+                    <button type="button" id="cancelReply">×</button>
+                </div>
+
+                <div class="attachment-preview" id="attachmentPreview" hidden>
+                    <div class="attachment-preview-info" id="attachmentPreviewInfo"></div>
+                    <button type="button" id="cancelAttachment">×</button>
+                </div>
+
+                <div class="emoji-picker" id="emojiPicker" hidden></div>
+
+                <form class="message-form" id="messageForm">
+                    <button type="button" class="emoji-button" id="emojiButton" title="Emoji">☺</button>
+
+                    <button type="button" class="attachment-button" id="attachButton" title="Attach file">📎</button>
+
+                    <input type="file" id="attachmentInput" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.pptx,.zip" hidden>
+
+                    <textarea id="messageInput" placeholder="Type a message..." rows="1" maxlength="2000" required></textarea>
+
+                    <button type="submit" class="send-button">Send ➤</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Profile modal -->
+<div class="modal-overlay" id="profileModal" hidden>
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Edit Profile</h2>
+            <button type="button" class="modal-close" id="closeProfileModal">×</button>
+        </div>
+
+        <form id="profileForm">
+            <div class="profile-preview-area">
+                <div class="avatar large-avatar" id="profilePreview">U</div>
+                <label class="upload-button" for="profileImageInput">Choose Photo</label>
+                <input type="file" id="profileImageInput" accept="image/png,image/jpeg,image/webp" hidden>
+                <button type="button" class="remove-picture-button" id="removePictureButton">Remove photo</button>
+            </div>
+
+            <label for="profileDisplayName">Display name</label>
+            <input type="text" id="profileDisplayName" maxlength="40" required>
+
+            <label for="profileEmail">Email address</label>
+            <input type="email" id="profileEmail" readonly>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-button" id="cancelProfileButton">Cancel</button>
+                <button type="submit" class="save-button">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Settings modal -->
+<div class="settings-overlay" id="settingsModal" hidden>
+    <div class="settings-window">
+        <div class="settings-header">
+            <div>
+                <h2>Settings</h2>
+                <p>Customize your NextChat experience</p>
+            </div>
+            <button type="button" id="closeSettingsButton" class="settings-close">×</button>
+        </div>
+
+        <div class="settings-content">
+            <section class="settings-section">
+                <div class="settings-section-title">
+                    <span>🎨</span>
+                    <div>
+                        <h3>Appearance</h3>
+                        <p>Customize how NextChat looks</p>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>Dark mode</strong>
+                        <p>Use a darker appearance throughout the app</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <div class="settings-section-title">
+                    <span>🔔</span>
+                    <div>
+                        <h3>Notifications</h3>
+                        <p>Manage notification preferences</p>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>Message notifications</strong>
+                        <p>Allow browser notifications</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="notificationsToggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <div class="settings-section-title">
+                    <span>💬</span>
+                    <div>
+                        <h3>Messaging</h3>
+                        <p>Choose how messages are sent</p>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>Enter to send</strong>
+                        <p>Press Enter to send. Shift + Enter creates a new line.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="enterToSendToggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <div class="settings-section-title">
+                    <span>🔒</span>
+                    <div>
+                        <h3>Privacy</h3>
+                        <p>Manage your visibility</p>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div>
+                        <strong>Show online status</strong>
+                        <p>Display your availability</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="onlineStatusToggle">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="settings-section reset-section">
+                <div>
+                    <strong>Reset preferences</strong>
+                    <p>Restore default settings</p>
+                </div>
+                <button type="button" id="resetSettingsButton">Reset</button>
+            </section>
+        </div>
+
+        <div class="settings-footer">
+            <span id="settingsSaveStatus">Your preferences are saved automatically.</span>
+            <button type="button" id="doneSettingsButton">Done</button>
+        </div>
+    </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

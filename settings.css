@@ -1,0 +1,372 @@
+
+/* Settings button */
+
+.settings-open-button {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #77737d;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.settings-open-button:hover {
+    background: #fff0f3;
+    color: #e74762;
+}
+
+/* Settings window */
+
+.settings-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #17131b88;
+}
+
+.settings-window {
+    width: 100%;
+    max-width: 590px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    color: #24232b;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px #00000030;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 26px;
+    border-bottom: 1px solid #eeeef1;
+}
+
+.settings-header h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.settings-header p,
+.settings-section-title p,
+.setting-item p,
+.reset-section p {
+    font-size: 11px;
+    color: #92909a;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.settings-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: #f5f5f7;
+    color: #77737d;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.settings-content {
+    padding: 5px 26px;
+    overflow-y: auto;
+}
+
+.settings-section {
+    padding: 21px 0;
+    border-bottom: 1px solid #eeeef1;
+}
+
+.settings-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.settings-section-title > span {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: #fff0f3;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.settings-section-title h3 {
+    font-size: 13px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-left: 50px;
+}
+
+.setting-item strong,
+.reset-section strong {
+    font-size: 12px;
+}
+
+.setting-item p {
+    max-width: 350px;
+}
+
+/* Toggle switches */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 43px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #d7d5dc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.switch-slider::before {
+    position: absolute;
+    content: "";
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: white;
+    transition: 0.2s;
+}
+
+.switch input:checked + .switch-slider {
+    background: #e74762;
+}
+
+.switch input:checked + .switch-slider::before {
+    transform: translateX(19px);
+}
+
+/* Reset and footer */
+
+.reset-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.reset-section button {
+    padding: 9px 15px;
+    border: 1px solid #e74762;
+    background: white;
+    color: #e74762;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reset-section button:hover {
+    background: #fff0f3;
+}
+
+.settings-footer {
+    padding: 16px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid #eeeef1;
+}
+
+.settings-footer span {
+    color: #92909a;
+    font-size: 10px;
+}
+
+.settings-footer button {
+    border: none;
+    border-radius: 8px;
+    background: #e74762;
+    color: white;
+    padding: 10px 22px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Dark theme */
+
+body.dark-theme {
+    background: #15151c;
+    color: #f3f1f5;
+}
+
+body.dark-theme .app-container,
+body.dark-theme .sidebar,
+body.dark-theme .brand,
+body.dark-theme .chat-header,
+body.dark-theme .message-entry-area,
+body.dark-theme .settings-window {
+    background: #20202a;
+    color: #f3f1f5;
+}
+
+body.dark-theme .chat-area {
+    background: #181820;
+}
+
+body.dark-theme .brand,
+body.dark-theme .chat-header,
+body.dark-theme .sidebar-footer,
+body.dark-theme .message-entry-area {
+    border-color: #363541;
+}
+
+body.dark-theme .profile-card,
+body.dark-theme .contact-item.active {
+    background: #392630;
+}
+
+body.dark-theme .search-container,
+body.dark-theme .message-form,
+body.dark-theme .message-search-bar input {
+    background: #2c2b36;
+    color: #f3f1f5;
+}
+
+body.dark-theme .search-container input,
+body.dark-theme .message-form textarea,
+body.dark-theme .message-search-bar input {
+    color: #f3f1f5;
+}
+
+body.dark-theme .contact-item:hover {
+    background: #2d2933;
+}
+
+body.dark-theme .contact-topline h3,
+body.dark-theme .chat-user h2,
+body.dark-theme .chat-placeholder h2,
+body.dark-theme .profile-details h3 {
+    color: #f3f1f5;
+}
+
+body.dark-theme .message-bubble {
+    background: #2d2c38;
+    color: #f3f1f5;
+    border-color: #41404b;
+}
+
+body.dark-theme .message-row.sent .message-bubble {
+    background: #c93652;
+    color: white;
+    border-color: #c93652;
+}
+
+body.dark-theme .reply-quote {
+    background: #393743;
+    color: #f3f1f5;
+}
+
+body.dark-theme .message-search-bar,
+body.dark-theme .emoji-picker,
+body.dark-theme .reaction-picker,
+body.dark-theme .reaction-chip {
+    background: #292833;
+    color: #f3f1f5;
+    border-color: #41404b;
+}
+
+body.dark-theme .reply-preview {
+    background: #392630;
+}
+
+body.dark-theme .reply-preview p {
+    color: #e1dce3;
+}
+
+body.dark-theme .settings-header,
+body.dark-theme .settings-section,
+body.dark-theme .settings-footer {
+    border-color: #41404b;
+}
+
+body.dark-theme .settings-section-title > span {
+    background: #392630;
+}
+
+body.dark-theme .settings-close {
+    background: #363541;
+    color: white;
+}
+
+body.dark-theme .reset-section button {
+    background: transparent;
+    color: #ff7189;
+}
+
+body.dark-theme .settings-open-button:hover,
+body.dark-theme .logout-button:hover {
+    background: #392630;
+}
+
+@media (max-width: 700px) {
+    .settings-open-button {
+        font-size: 0;
+        text-align: center;
+        padding: 12px 2px;
+    }
+
+    .settings-open-button::first-letter {
+        font-size: 19px;
+    }
+
+    .settings-overlay {
+        padding: 9px;
+    }
+
+    .settings-window {
+        max-height: 94vh;
+    }
+
+    .settings-header,
+    .settings-content,
+    .settings-footer {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .setting-item {
+        padding-left: 0;
+    }
+
+    .settings-footer span {
+        max-width: 190px;
+    }
+}
